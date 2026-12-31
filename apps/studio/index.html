@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>국악기 작업실</title>
+<meta name="description" content="멜로디나 MIDI를 넣으면 장단과 토리에 맞춰 국악으로 편곡해 주는 작업실.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@400;500;700&family=Song+Myung&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="page">
+<header>
+  <h1>국악기 작업실</h1>
+  <nav aria-label="방"><button id="tab-home" aria-pressed="false">첫 장</button><button id="tab-bring" aria-pressed="false">멜로디 넣기</button><button id="tab-make" aria-pressed="false">새 곡 짓기</button><button id="tab-song" aria-pressed="true">악보 고치기</button><button id="tab-bank" aria-pressed="false">소리 곳간</button></nav>
+  <span id="load" role="status"></span><span id="saved" role="status"></span>
+  <a href="./credits.html" style="color:inherit;font-size:13px;white-space:nowrap">소리 출처: 국립국악원</a>
+</header>
+
+<main id="home" hidden>
+  <section class="bar top" aria-label="시작하기"><button id="h-play" class="big">재생</button><button id="h-bring" class="hot">내 멜로디 넣기</button><button id="h-any">새 곡 지어 보기</button><span class="hint">재생을 누르면 작은 별을 국악으로 들려드려요.</span></section>
+  <section class="stage" id="h-lead">
+    <div class="say">
+      <h2>멜로디를 넣으면 국악으로 엮어 드려요</h2>
+      <p>계이름을 적거나 MIDI 파일을 넣으세요. 장단과 토리에 맞춰 가야금, 대금, 해금이 연주하는 편곡을 세 가지 지어 드려요. 멜로디가 없으면 새 곡을 지어 드려요.</p>
+    </div>
+    <canvas id="h-geese" role="img" aria-label="가야금 열두 줄을 받치는 안족. 줄을 뜯으면 안족이 기러기가 되어 날아가요"></canvas>
+  </section>
+  <p class="note hint">줄을 뜯어 보세요. 줄을 받치는 나무가 안족, 곧 기러기발이에요.</p>
+  <section id="h-demo" class="desk" aria-label="작은 별이 국악이 되기까지">
+    <h2 class="strip">작은 별이 국악이 되기까지</h2>
+    <div class="turn"><div><h3>멜로디를 넣어요</h3><p>기러기 한 마리가 음 하나예요. 높이 날수록 높은 음이에요.</p><button id="h-first" class="big">원곡 듣기</button></div><div class="fill"><canvas id="h-tune" role="img" aria-label="작은 별의 멜로디"></canvas></div></div>
+    <div class="turn"><div><h3>규칙에 앉혀요</h3><p>박과 음과 말씨를 국악의 것으로 바꿔요.</p></div><div id="h-rules"></div></div>
+    <div class="turn"><div><h3>편곡이 나와요</h3><p>막대 하나가 음 하나예요. 물결은 떠는 음, 점선은 토리에 맞춰 옮기기 전의 음이에요. 맨 아래는 장구예요.</p><button id="h-made" class="big">국악으로 듣기</button></div><div id="h-roll" class="rollbox"><canvas></canvas><div class="sheet"><canvas id="h-score" role="img" aria-label="작은 별을 편곡한 피아노 롤"></canvas></div></div></div>
+    <div id="h-end"><p>이제 내 멜로디로 해 볼까요?</p><div class="bar"><button id="h-bring2" class="hot">내 멜로디 넣기</button><button id="h-any2">새 곡 지어 보기</button></div></div>
+  </section>
+</main>
+
+<main id="make" hidden>
+  <section class="bar top" id="m-top" aria-label="지은 곡">
+    <button id="m-play" class="big">재생</button><button id="m-dice" class="hot">다시 지어 보기</button><button id="m-any" title="장단, 토리, 악기까지 모두 새로 골라요">아무 곡이나</button><button id="m-undo">되돌리기</button>
+    <input id="m-name" aria-label="곡 이름" maxlength="40"><span class="gap"></span>
+    <button id="m-new">+ 새 곡</button><button id="m-edit">악보에서 고치기</button><button id="m-bake">파일로 굽기</button>
+  </section>
+  <section class="pages" id="m-pages" aria-label="악보">
+  <div class="stage over" id="m-over"><div class="heads" id="m-heads"></div><div class="lanes" id="m-lanes"><canvas id="m-all" role="img" aria-label="모든 악기의 악보"></canvas></div></div>
+  <div class="stage" id="m-look">
+    <div class="side" id="m-who" role="group" aria-label="볼 악기"></div>
+    <div class="rollbox"><canvas id="look-names"></canvas><div id="m-roll" class="sheet"><canvas id="look"></canvas></div></div>
+  </div>
+  </section>
+  <div class="note"><span class="hint" id="m-say"></span><div class="trio" id="m-view" role="group" aria-label="악보 보기"></div></div>
+  <div id="m-desk" class="desk">
+  <div id="m-tabs" class="strip" role="tablist" aria-label="무엇을 만질까요"></div>
+  <section class="step" id="step-jd" role="tabpanel" aria-labelledby="mt-jd">
+    <div class="bar"><div class="trio" id="m-form" role="group" aria-label="장구 가락"></div><label>빠르기 <output id="m-bpm-out"></output><input id="m-bpm" type="range" min="28" max="160"></label><button id="m-drum">장구만 듣기</button></div>
+    <div class="cards" id="m-jd"></div>
+    <p class="hint">“기본”은 한 꼴을 그대로 되풀이해요. 동그라미는 궁편, 막대는 채편, 클수록 세게 쳐요.</p></section>
+  <section class="step" id="step-tori" role="tabpanel" aria-labelledby="mt-tori" hidden>
+    <div class="cards" id="m-tori"></div>
+    <p class="hint">고장마다 다른 민요의 말씨예요. 고르면 그 음들 안에서만 움직이고, 떨고 꺾고 맺는 자리도 따라와요. <i class="key home">맺는 음</i> <i class="key shake">굵게 떠는 음</i> <i class="key fall">꺾거나 흘리는 음</i></p></section>
+  <section class="step" id="step-inst" role="tabpanel" aria-labelledby="mt-inst" hidden>
+    <div class="cards" id="m-band"></div><p class="hint">묶음을 고르거나, 아래에서 하나씩 켜고 끄세요.</p><div class="chips" id="m-insts"></div></section>
+  <section class="step" id="step-mel" role="tabpanel" aria-labelledby="mt-mel" hidden>
+    <div class="bar"><div class="trio" id="m-air" role="group" aria-label="음의 빽빽함"></div><span class="hint" id="m-air-say"></span></div>
+    <div class="bar"><div class="trio" id="m-mood" role="group" aria-label="가락의 짜임"></div><span class="hint" id="m-mood-say"></span></div>
+    <div class="bar"><div class="trio" id="m-bars" role="group" aria-label="곡의 길이"></div><label>앞에서 부를 악기<select id="m-front"></select></label></div>
+    <div class="bar"><button id="m-again">이 악기만 다시 짓기</button><span class="hint" id="m-hand"></span></div></section>
+  <section class="step" id="step-orn" role="tabpanel" aria-labelledby="mt-orn" hidden>
+    <div id="m-note"></div>
+    <div class="bar"><span>곡 전체</span><div class="trio" id="m-rich" role="group" aria-label="시김새 양"></div></div>
+    <div id="m-knobs" class="knobs"></div></section>
+  <section class="step" id="step-feel" role="tabpanel" aria-labelledby="mt-feel" hidden><div id="m-feel" class="knobs"></div></section>
+  </div>
+</main>
+
+<main id="bring" hidden>
+  <section class="bar top" aria-label="멜로디"><button id="b-play" class="big">재생</button><button id="b-go" class="hot">편곡 세 개 짓기</button><label class="file">MIDI 파일 고르기<input id="b-file" type="file" accept=".mid,.midi,audio/midi"></label><button id="b-star">작은 별 넣기</button>
+    <input id="b-name" aria-label="멜로디 이름" maxlength="30"><span class="gap"></span><button id="b-take">이 편곡으로 하기</button></section>
+  <section class="stage" aria-label="멜로디와 편곡"><div class="side" id="b-who" role="group" aria-label="볼 것"></div>
+    <div class="view"><canvas id="b-roll" role="img" aria-label="넣은 멜로디 그림"></canvas><div class="rollbox" id="b-sheet" hidden><canvas></canvas><div class="sheet"><canvas role="img" aria-label="지은 편곡의 피아노 롤"></canvas></div></div></div></section>
+  <p class="note hint" id="b-about"></p>
+  <div class="desk">
+    <div class="strip" role="group" aria-label="무엇을 만질까요"><button id="bt-write">멜로디 적기</button><button id="bt-way">편곡 방식</button></div>
+    <section class="step" id="b-write">
+      <div class="bar"><label>한 마디<select id="b-meter"><option value="4">4박</option><option value="3">3박</option><option value="2">2박</option></select></label><label id="b-line-box" hidden>가락이 든 줄<select id="b-line"></select></label><p id="b-say" role="status"></p></div>
+      <textarea id="b-text" rows="4" spellcheck="false" aria-label="계이름으로 적은 가락"></textarea>
+      <div class="chips" id="b-keys" role="group" aria-label="눌러서 적기"></div>
+      <p class="hint">한 칸 띄면 한 박이에요. <b>-</b> 는 이어지기, <b>.</b> 는 쉬기, 붙여 쓴 <b>솔라</b>는 한 박을 나눠요. <b>도'</b> 는 한 옥타브 위, <b>솔_</b> 은 아래예요.</p>
+    </section>
+    <section class="step" id="b-way" hidden>
+      <p class="hint">가야금 소리는 음의 수와 따로 고를 수 있어요. 해당 악기의 녹음이 없으면 임시 합성음으로 들려요.</p>
+      <div class="bar"><div class="trio" id="b-air" role="group" aria-label="음의 빽빽함"></div><div class="trio" id="b-level" role="group" aria-label="얼마나 바꿀까요"></div><label>가야금 소리<select id="b-sound"><option value="sanjo12">산조 12현</option><option value="bank">일반 음원</option></select></label><span class="hint" id="b-level-say"></span></div>
+      <p id="b-detail"></p>
+      <p class="hint">진한 막대는 원곡에서 온 음, 옅은 막대는 국악답게 더한 음이에요. 점선은 토리에 없어서 옮기기 전의 원래 음이에요.</p>
+    </section>
+  </div>
+</main>
+
+<main id="song">
+  <section class="bar top" aria-label="곡">
+    <button id="play" class="big">재생</button><button id="c-tune" class="hot">한 장단 지어 보기</button><button id="rec" aria-pressed="false">연주 담기</button><button id="undo">되돌리기</button><button id="redo">다시</button>
+    <input id="name" aria-label="곡 이름" maxlength="40"><span class="gap"></span>
+    <select id="which" aria-label="곡 목록"></select><button id="new-song">+ 새 곡</button><button id="more-song">곡 설정</button><button id="bake">파일로 굽기</button>
+  </section>
+  <section class="pages" id="s-pages" aria-label="악보">
+  <div class="stage over" id="stage"><div class="heads" id="heads"></div><div class="lanes" id="roll"><canvas id="arrange"></canvas></div></div>
+  <div class="stage" id="s-look"><div class="side" id="s-who" role="group" aria-label="볼 악기"></div>
+    <div class="rollbox"><canvas id="s-names"></canvas><div id="s-roll" class="sheet"><canvas id="s-one"></canvas></div></div></div>
+  </section>
+  <div class="note"><span class="hint" id="cell-say"></span><div class="trio" id="s-view" role="group" aria-label="악보 보기"></div></div>
+  <div class="desk" id="work">
+    <div class="strip" role="group" aria-label="아래 판"><button id="pane-board" aria-pressed="true">줄 뜯기</button><button id="pane-keys" aria-pressed="false">건반 치기</button><button id="pane-grid" aria-pressed="false">악보 찍기</button></div>
+  <section class="bar set" id="settings" hidden aria-label="곡 설정">
+    <label>장단<select id="jd"></select></label><label>빠르기 <output id="bpm-out"></output><input id="bpm" type="range" min="28" max="160"></label>
+    <label>장단 수<select id="bars"></select></label><label>선법<select id="mode"></select></label><label>도의 높이<select id="key"></select></label>
+    <label>울림<select id="room"></select></label><label>울림 크기<input id="wet" type="range" min="0" max="1" step="0.01"></label><label>손맛<input id="hum" type="range" min="0" max="1" step="0.01"></label>
+    <button id="copy-song">이 곡 베끼기</button><button id="drop-song">이 곡 지우기</button>
+    <p id="mode-say"></p>
+  </section>
+    <div class="bar tools" role="group" aria-label="고른 칸">
+    <label>악기 더하기<select id="add"></select></label><label id="shake-box" hidden>떨림<input id="shake" type="range" min="0" max="2" step="0.05"></label><label id="wind-box" hidden>바람 소리<input id="wind" type="range" min="0" max="2.5" step="0.05"></label><label id="body-box" hidden>여운<input id="body" type="range" min="0" max="3" step="0.05"></label><span class="gap"></span>
+    <button id="c-copy">칸 베끼기</button><button id="c-paste">붙이기</button><button id="c-next">다음 칸에도</button><button id="c-clear">비우기</button>
+      <label id="twelve-box" hidden>가야금 소리<select id="twelve"><option value="1">산조 12현</option><option value="0">기존 소리</option></select></label><label id="tune-box">줄 맞춤<select id="tune"></select></label><label>음 이름<select id="names"><option value="sol">계이름</option><option value="yul">율명</option><option value="let">서양 음이름</option></select></label>
+    </div>
+    <div id="board-pane"><canvas id="board"></canvas><p class="hint" id="board-say"></p></div>
+    <div id="keys-pane" hidden>
+      <div class="bar"><div class="trio" role="group" aria-label="어떻게 넣을까요"><button id="k-try" aria-pressed="true">연습만</button><button id="k-step" aria-pressed="false">한 음씩 놓기</button><button id="k-live" aria-pressed="false">치는 대로 담기</button></div>
+        <label>악기<select id="k-inst"></select></label><label id="k-move-box">가락 옮기기<select id="k-move"></select></label>
+        <label>건반<select id="k-lay"><option value="piano">피아노 건반</option><option value="mode">선법의 음만</option></select></label>
+        <button id="k-down" aria-label="한 옥타브 아래">Z 낮게</button><button id="k-up" aria-label="한 옥타브 위">X 높게</button>
+        <label id="k-len-box">음 길이<select id="k-len"><option value="0.5">반 칸</option><option value="1">1칸</option><option value="2">2칸</option><option value="3">3칸</option><option value="4">4칸</option><option value="6">6칸</option></select></label>
+        <label id="k-fit-box">박자 맞춤<select id="k-fit"><option value="1">칸에 딱</option><option value="0.5">반 칸까지</option><option value="0">친 그대로</option></select></label>
+        <label class="check"><input id="k-over" type="checkbox">있던 음 바꾸기</label></div>
+      <canvas id="keys"></canvas><p class="hint" id="keys-say"></p>
+    </div>
+    <div id="grid-pane" hidden>
+      <div class="bar" id="orns" role="group" aria-label="시김새"></div>
+      <canvas id="grid"></canvas>
+      <div class="bar"><button id="g-prev" aria-label="앞 장단">◀</button><span id="g-where"></span><button id="g-next" aria-label="다음 장단">▶</button><label>세기<input id="vel" type="range" min="0.1" max="1" step="0.01" value="0.8"></label><label>시김새 깊이<input id="deep" type="range" min="0.3" max="2" step="0.05" value="1"></label><label class="check"><input id="half" type="checkbox">반 칸씩</label><button id="g-drop">음 지우기</button><span class="hint">빈 칸을 누르면 음이 놓이고, 음을 끌면 옮겨져요. 오른쪽 끝을 끌면 길어져요.</span></div>
+    </div>
+  </div>
+</main>
+
+<main id="bank" hidden>
+  <section class="bar top" aria-label="녹음"><button id="k-hear" class="big">재생</button><label class="file">파일 고르기<input id="files" type="file" multiple accept=".zip,.wav,.mp3,.m4a,.aif,.aiff,.flac,audio/*,application/zip"></label><span class="gap"></span><span id="pack-box"></span></section>
+  <section class="stage" aria-label="지금 있는 소리"><div class="side" id="kits"></div><section id="shelf"></section></section>
+  <p class="note hint" id="kept"></p>
+  <div class="desk">
+    <h2 class="strip">국악원 녹음 넣기</h2>
+    <div id="put"><section id="get">
+    <ol>
+      <li><a href="https://www.gugak.go.kr/digitaleum/front/monotone/list.do">국립국악원 단음 다운로드</a>를 열어 <b>현악기</b>에서 가야금을 고르세요.</li>
+      <li>들어 보고 필요한 음을 30개까지 표시한 뒤, 쓰는 목적을 적고 받으세요.</li>
+      <li>받은 zip이나 WAV를 점선 상자에 그대로 놓으세요. 음높이는 작업실이 찾아요.</li>
+    </ol>
+    </section>
+    <section id="drop"><p><b>여기에 zip이나 WAV를 놓으세요</b><br>여러 개를 한꺼번에 놓아도 돼요.</p>
+    <label>어디서 온 녹음인가요<select id="from"><option value="gugak">국립국악원 국악기 디지털 음원 (공공누리 제1유형)</option><option value="gongu">공유마당, 한국저작권위원회 (CC BY)</option><option value="own">직접 녹음했거나 따로 허락받음</option></select></label>
+    <label>악기<select id="as"></select></label><p id="take-say" role="status"></p><div id="ask"></div></section>
+  <p class="hint">작업실에 포함된 녹음 · 국립국악원, 국악기 디지털 음원, <a href="https://www.gugak.go.kr/digitaleum">www.gugak.go.kr/digitaleum</a>, 공공누리 제1유형(출처표시). <a href="./credits.html">자세히</a></p>
+    </div>
+  </div>
+</main>
+
+</div>
+
+<dialog id="oven"><h2 id="oven-name"></h2><div id="oven-set"></div><p id="oven-say" role="status"></p><progress id="oven-bar" max="1" value="0" hidden></progress><div class="bar"><button id="oven-go" class="hot">굽기</button><button id="oven-save" class="hot" hidden>파일 받기</button><button id="oven-close">닫기</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="importmap">
+{
+  "imports": {
+    "@jangdan/score": "./packages/score/index.js",
+    "@jangdan/arranger": "./packages/arranger/index.js",
+    "@jangdan/instruments": "./packages/instruments/index.js"
+  }
+}
+</script>
+<script type="module" src="app.js"></script>
+</body></html>

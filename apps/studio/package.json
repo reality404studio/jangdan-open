@@ -1,0 +1,12 @@
+{
+  "name": "@jangdan/studio",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@jangdan/score": "0.1.0",
+    "@jangdan/arranger": "0.1.0",
+    "@jangdan/instruments": "0.1.0"
+  }
+}

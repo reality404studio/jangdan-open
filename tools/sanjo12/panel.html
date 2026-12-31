@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142621">
+<title>열두 줄 · 산조가야금</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f0db;--muted:#b1bfb5;--gold:#f9cb84;--edge:#39534a;--bg:#142621;--panel:#1c322b;--serif:"Gowun Batang","AppleMyungjo","Nanum Myeongjo","Batang",serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 48% 15%,#223e34 0,transparent 69%),var(--bg);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);word-break:keep-all}
+body,button,select{letter-spacing:-.02em}main{max-width:1250px;margin:auto;padding:clamp(16px,3.1vw,45px);padding-bottom:24px}
+header,.flex,.row,.transport,.status,.level,.helper,footer{display:flex;align-items:center;gap:12px}
+header,.row,.status,.helper,footer{justify-content:space-between}
+h1,h2,p{margin:0}h1{font:600 clamp(29px,3.6vw,44px)/1.14 var(--serif);letter-spacing:.03em}
+h2{font-size:16px;font-weight:650}header{margin-bottom:24px}.brand{display:flex;align-items:center;gap:15px}.brand small{letter-spacing:.16em;font-size:11px;color:var(--gold)}
+.seal{width:43px;height:54px;display:grid;place-items:center;background:#af4e36;color:#fff3d4;outline:1px solid #f6ddba95;outline-offset:-4px;font:26px var(--serif);border-radius:6px 4px 5px 3px;transform:rotate(-3deg)}
+button,select,input{font:inherit;cursor:pointer;color:inherit}button,select{border:1px solid var(--edge);border-radius:8px;background:#243d34;min-height:42px;padding:8px 13px;transition:background .14s,color .14s}
+button:not(:disabled):hover,select:hover{background:#365649}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:disabled,select:disabled{cursor:default;opacity:.56}button.active,button[aria-pressed=true],.accent{color:#1b2e27;background:var(--gold);border-color:#ffda99;font-weight:650}
+button.active:not(:disabled):hover,button[aria-pressed=true]:hover,.accent:not(:disabled):hover{background:#ffd99d}
+button svg{vertical-align:-3px;margin-right:6px}#midi{font:600 12px system-ui;letter-spacing:.04em}#midi small{height:7px;width:7px;display:inline-block;border-radius:50%;background:#b1bfb5;margin-right:6px}#midi.connected small{background:#9aeca6;box-shadow:0 0 5px #9aeca699}
+select{font-size:14px;min-width:130px}#tuning{background:#142821}.upper{display:flex;gap:8px;align-items:center}
+.instrument{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+.wood{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(90deg,#572d18,#bc7542 45%,#86502a);border-radius:20px;box-shadow:0 6px 0 #22130e,0 12px 34px #05140f66;border:1px solid #e2b57c73;min-height:470px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#grain,#keys{position:absolute;inset:0;width:100%;height:100%}#keys{display:grid;grid-template-rows:repeat(12,1fr);padding:14px 1px}
+.key{display:flex;align-items:center;position:relative;color:#fff5da;justify-content:space-between;background:none;min-height:0;padding:0;border:0;cursor:pointer;font:14px system-ui;letter-spacing:0;border-radius:1px;outline-offset:-2px;touch-action:none}
+.key:not(:disabled):hover{background:#fdf0ab19}.key:focus-visible{outline-offset:-2px}
+.key span,.key kbd,.key b{position:relative;z-index:2}.key span{width:13%;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.1vw,14px);font-weight:600;text-shadow:0 1px 3px #1e0f08}
+.key small{font:12px ui-monospace,monospace;color:#f6d7b1}.key b{width:12%;font:500 13px ui-monospace,monospace;display:flex;justify-content:center;align-items:center;gap:8px}.key kbd{background:#341b1170;color:#fff4dc;border-radius:5px;border:1px solid #e6c59e73;min-width:23px;line-height:21px;font:600 13px/21px ui-monospace,monospace}
+.key i{position:absolute;width:75%;height:var(--th);left:13%;top:50%;background:linear-gradient(#fff6d1 0%,#dfc191 60%,#f6e7ba 100%);box-shadow:0 2px 2px #291409a6,0 4px 3px #34180777;transform-origin:70%;pointer-events:none}
+.key i:before{content:"";position:absolute;left:-.3%;width:1%;min-width:4px;top:50%;height:6px;border-radius:4px;background:#d6af75;transform:translateY(-50%)}
+.key .bridge{position:absolute;left:var(--bridge);width:clamp(21px,3.3vw,36px);top:50%;height:61%;transform:translate(-50%,-45%);filter:drop-shadow(2px 3px 2.5px #26110799);pointer-events:none}
+.key.ring{background:linear-gradient(90deg,#fff0ba17,#ffce753a,#fff6d10e)}.key.ring kbd{background:var(--ink);color:var(--bg)}.ring i{background:#fffbe3;box-shadow:0 0 7px #fff1c5,0 2px 1px #3e211b}.key.ring span{color:white}
+@keyframes tremble{0%{transform:scaleY(1.55) translateY(-2px)}20%,60%{transform:scaleY(1.36) translateY(1.8px)}40%,80%{transform:scaleY(1.24) translateY(-1.3px)}100%{transform:scaleY(1) translateY(0)}}
+@media(prefers-reduced-motion:no-preference){.key.ring i{animation:tremble .25s ease-out}}
+aside,.deck{border:1px solid var(--edge);border-radius:16px;background:#1b3029de;box-shadow:0 12px 35px #0001}
+aside{padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.sub,.status,footer,.helper{color:var(--muted);font-size:13px}.sub{font-size:12px}
+#techs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+#techs button{display:flex;align-items:center;gap:9px;padding:8px 10px;font-size:14px;white-space:nowrap}
+#techs button:last-child{grid-column:1/-1}
+#techs em{font:11px ui-monospace,monospace;border:1px solid currentColor;border-radius:4px;display:inline-block;min-width:18px;line-height:18px;opacity:.76}
+#artInfo{min-height:34px;color:#c2cec6;font-size:13px;line-height:1.4;margin-top:10px}
+.knobs{display:grid;gap:7px;border-top:1px solid var(--edge);padding-top:13px}.level{gap:10px}.level label{font-size:13px;min-width:54px}.level output{font:12px ui-monospace,monospace;color:var(--gold);text-align:right;width:36px}
+input[type=range]{appearance:none;min-width:0;width:100%;flex:1;height:28px;border-radius:8px;margin:0;background:transparent;accent-color:var(--gold)}
+input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(to right,#e5b677 0 var(--fill),#456056 var(--fill) 100%)}
+input::-webkit-slider-thumb{appearance:none;margin-top:-5px;background:var(--ink);border-radius:100%;width:14px;height:14px;box-shadow:0 1px 4px #0005}
+input::-moz-range-track{height:4px;background:#476158}input::-moz-range-thumb{border:0;border-radius:50%;background:var(--ink)}input:disabled{opacity:.44;cursor:default}
+.status{padding:16px 2px 12px;gap:10px;min-height:54px}#readout{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+.deck{padding:15px 18px}.transport{gap:10px;flex-wrap:wrap}
+#play{min-width:101px}#rec{color:#ffc1ac}#rec[aria-pressed=true]{color:#fff1df;background:#a23f2f;border-color:#cf7659}
+#clip{max-width:172px;flex:1}#clock{font:13px ui-monospace,monospace;color:#e5d5b9;white-space:nowrap}.wave{padding:0;position:relative;flex:1.5;min-width:135px;height:44px;border-radius:5px;overflow:hidden;background:#11261e}
+#wave{height:100%;width:100%;display:block}#cursor{position:absolute;left:0;top:0;bottom:0;width:2px;background:#ffd795;pointer-events:none}
+#save{font-weight:500}#msg{font-size:13px;color:#ffd399}#msg:not(:empty){padding-top:9px}footer{font-size:12px;padding:18px 0 4px;align-items:baseline}
+a,summary{color:#d2dcd5}a{text-underline-offset:3px}summary{cursor:pointer}details{max-width:550px}details p{margin:7px 0 0;line-height:1.65}
+@media(max-width:950px){.instrument{grid-template-columns:minmax(0,1fr) 266px;gap:12px}aside{padding:14px}#techs button{gap:6px;padding:7px 6px}.key b{font-size:11px;gap:5px}.key span{gap:5px}#clock{font-size:12px}.status{font-size:12px}.deck{padding:12px}.transport{gap:8px}.key kbd{min-width:18px}}
+@media(max-width:760px){main{padding:14px 12px}header{margin-bottom:14px;gap:8px}.brand{gap:8px}.seal{width:32px;height:43px;font-size:21px}.brand small{font-size:10px;letter-spacing:.06em}h1{font-size:25px}#midi{display:none}#tuning{font-size:12px;min-width:98px;padding:5px}
+.instrument{display:flex;flex-direction:column}.wood{height:clamp(370px,53svh,515px);min-height:0;border-radius:14px}.key small{font-size:10px}.key b{font-size:12px}.key kbd{display:none}.key span{font-size:12px}
+aside{gap:10px;display:grid;grid-template-columns:1fr 1fr}aside .row .sub,#techs em{display:none}#techs{margin-top:7px;gap:4px}#techs button{font-size:12px;padding:3px;justify-content:center;min-height:36px}aside h2{font-size:13px}#artInfo{display:none}.knobs{align-self:stretch;gap:3px;border:none;padding:2px}
+.level{display:grid;grid-template-columns:1fr auto;gap:0}.level label{font-size:12px}.level output{font-size:11px}input[type=range]{grid-column:1/-1;grid-row:2;height:24px}
+.status{padding:11px 1px 9px;flex-wrap:wrap;gap:4px}.status span{font-size:11px}.deck{padding:10px}.transport{gap:6px}#clip{font-size:13px;min-width:90px;max-width:none;padding:6px}#rec,#save,#play{font-size:12px;padding:6px 9px;min-width:auto}#play,#rec,#save{min-height:40px}.wave{order:2;min-width:80px;flex:1 0 51%;height:30px}#clock{order:3}footer{flex-direction:column;gap:6px;padding-top:12px}button svg{margin:0 3px 0 0}}
+@media(max-width:385px){#techs button{font-size:11px}aside{padding:10px}.transport svg{display:none}#clip{min-width:84px}#rec,#save,#play{padding:6px}}
+</style>
+<main>
+<header>
+ <div class="brand"><div class="seal" aria-hidden="true">絃</div><div><h1>열두 줄</h1><small>산조가야금 &nbsp; / &nbsp; SANJO GAYAGEUM</small></div></div>
+ <div class="upper"><button id="midi" title="연결한 MIDI 건반으로 연주하기"><small></small>MIDI 연결</button>
+ <select id="tuning" aria-label="조율"><option value="native">녹음 당시 조율</option><option value="concert">평균율 · A440</option></select></div>
+</header>
+<section class="instrument" aria-label="가야금 연주">
+ <div class="wood"><canvas id="grain" aria-hidden="true"></canvas><div id="keys" aria-label="낮은 줄이 아래에 있습니다"></div></div>
+ <aside>
+  <div><div class="row"><h2>주법</h2><span class="sub">숫자 키 &nbsp; 1 – 7</span></div><div id="techs"></div><p id="artInfo"></p></div>
+  <div class="knobs">
+   <div class="level"><label for="force">뜯는 세기</label><input id="force" type="range" min="8" max="100" value="66"><output for="force"></output></div>
+   <div class="level"><label for="depth">누른 깊이</label><input id="depth" type="range" min="0" max="150" step="5" value="100"><output for="depth"></output></div>
+   <div class="level"><label for="release">줄의 여운</label><input id="release" type="range" min="0" max="100" value="60"><output for="release"></output></div>
+   <div class="level"><label for="room">방 울림</label><input id="room" type="range" min="0" max="100" value="18"><output for="room"></output></div>
+  </div>
+ </aside>
+</section>
+<div class="status"><span id="readout">열두 줄을 준비하고 있어요</span><span>왼쪽으로 밀면 음이 올라가요. 위아래로 훑거나 줄을 하나씩 뜯어 보세요.</span></div>
+<div class="deck">
+<div class="transport">
+ <button id="play" class="accent" disabled>▶ 듣기</button>
+ <button id="rec" disabled aria-pressed="false">● 녹음</button>
+ <select id="clip" aria-label="시범 연주와 내 녹음"></select>
+ <div class="wave"><canvas id="wave" aria-label="시간에 따른 줄 번호와 세기"></canvas><div id="cursor"></div></div>
+ <output id="clock">0:00</output>
+ <button id="save" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m-6-6 6 6 6-6M4 17v4h16v-4"/></svg>WAV 저장</button>
+</div>
+<div id="msg" role="status"></div>
+</div>
+<footer>
+ <details><summary>연주법 · 녹음 안내</summary>
+ <p>아래 1번 줄부터 A S D F G H J K L ; ' ] 순서로 연주해요. Shift를 누르면 약하게, 숫자 1~7은 주법 전환, 스페이스는 듣기와 정지, Esc는 모든 줄 멈춤이에요. 누른 채 왼쪽으로 밀면 최대 세 반음 올라가요.</p>
+ <p>녹음은 첫 음부터 최대 90초 동안 손짓과 주법을 기억해요. 마이크를 쓰지 않아요. 창을 닫으면 사라지니 WAV로 저장하세요. 선택한 연주에 현재 방 울림을 적용해 48 kHz 24비트로 내보내요.</p>
+ <p>MIDI 입력을 지원하는 브라우저에서는 43~74번 음을 연주하고 24~30번으로 주법을 바꿀 수 있어요. 녹음 당시 조율은 각 녹음의 고유 음높이를, 평균율은 표기한 개방현의 기준 음높이를 사용해요.</p>
+ <p>기본음과 여섯 주법을 열두 줄에서 따로 잘라 레벨과 잡음을 다듬었어요. 깊은 농현은 약·중, 나머지는 약·중·강 녹음입니다. 깊이 100%에서 녹음된 손짓을 그대로 들어요. 구음은 <a href="https://www.gugak.go.kr/ency/topic/view/364" target="_blank" rel="noopener">국립국악원 국악사전</a>을 따랐어요.</p>
+ </details>
+ <span>음원 &nbsp; <a href="https://www.gugak.go.kr/digitaleum/front/monotone/list.do" target="_blank" rel="noopener">국립국악원 국악기 디지털 음원</a> · 산조가야금 단음 가공 · 공공누리 제1유형</span>
+</footer>
+</main>
+<script type="application/octet-stream" id="data12">__DATA__</script>
+<script>
+__CODE__
+</script>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "@jangdan/instruments",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.js",
+  "dependencies": {
+    "@jangdan/score": "0.1.0"
+  }
+}

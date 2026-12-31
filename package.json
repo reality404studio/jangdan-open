@@ -1,0 +1,24 @@
+{
+  "name": "jangdan-open",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "samples:ensemble": "node scripts/ensemble.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "npm run build && node scripts/serve.mjs",
+    "test": "node test/run.mjs",
+    "test:core": "node test/run.mjs --core",
+    "example": "node examples/arrange.mjs",
+    "sanjo:panel": "node tools/sanjo12/bundle.mjs dist/Sanjo12.html",
+    "sanjo:sfz": "node tools/sanjo12/sfz.mjs dist/Sanjo12-SFZ"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.100",
+    "fake-indexeddb": "6.2.9",
+    "jsdom": "31.3.0"
+  }
+}
